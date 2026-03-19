@@ -1,0 +1,19 @@
+# flask-api-boilerplate/docker-compose.yml
+
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+    environment:
+      - FLASK_ENV=development # Or production if configured
+      - SECRET_KEY=your_flask_secret_key_here # Load from .env in real env
+      - API_KEY=your_secure_api_key_here     # Load from .env in real env
+    # command: "python -m flask run --host=0.0.0.0 --port=5000"
+    # Using CMD from Dockerfile for simplicity
